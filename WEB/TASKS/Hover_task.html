@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi-Level Dropdown Navbar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .navbar {
+      background-color: #333;
+      display: flex;
+      padding: 10px;
+    }
+
+    .navbar > ul {
+      list-style-type: none;
+      display: flex;
+    }
+
+    .navbar > ul > li {
+      position: relative;
+      list-style: none;
+    }
+
+    .navbar a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .navbar li:hover > a {
+      background-color: red;
+      list-style: none;
+    }
+
+    /* First Level Dropdown */
+    .navbar ul li ul {
+      display: none;
+      position: absolute;
+      background-color: #444;
+      min-width: 200px;
+      top: 48px;
+      left: 0;
+      z-index: 1000;
+      list-style: none;
+    }
+
+    .navbar ul li:hover > ul {
+      display: block;
+    }
+
+    /* Second Level Dropdown */
+    .navbar ul li ul li {
+      position: relative;
+    }
+
+    .navbar ul li ul li ul {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 200px;
+      background-color: #555;
+    }
+
+    .navbar ul li ul li:hover > ul {
+      display: block;
+    }
+
+    .navbar ul li ul li a:hover {
+      background-color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="#">Home</a></li>
+      
+      <li>
+        <a href="#">Courses</a>
+        <ul>
+          <li>
+            <a href="#">Programming</a>
+            <ul>
+              <li><a href="#">C</a></li>
+              <li><a href="#">C++</a></li>
+              <li><a href="#">Java</a></li>
+              <li><a href="#">Python</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#">Web Development</a>
+            <ul>
+              <li><a href="#">HTML</a></li>
+              <li><a href="#">CSS</a></li>
+              <li><a href="#">JavaScript</a></li>
+              <li><a href="#">React</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#">App Development</a>
+            <ul>
+              <li><a href="#">Flutter</a></li>
+              <li><a href="#">Android Studio</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+</body>
+</html>

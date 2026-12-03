@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Currency Converter</title>
+</head>
+<body>
+
+  <h2>USD to INR Converter</h2>
+  <input type="number" id="usd" placeholder="Enter USD">
+  <button onclick="convertCurrency()">Convert</button>
+
+  <p id="result"></p>
+
+  <script>
+    function convertCurrency() {
+      let usd = document.getElementById("usd").value;
+
+      fetch("https://api.exchangerate-api.com/v4/latest/USD")
+        .then(response => response.json())
+        .then(data => {
+          let rate = data.rates.INR;
+          let inr = usd * rate;
+          document.getElementById("result").innerText = `₹${inr.toFixed(2)} INR`;
+        })
+        .catch(error => {
+          console.error("Error:", error);
+        });
+    }
+  </script>
+
+</body>
+</html>

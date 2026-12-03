@@ -1,0 +1,18 @@
+const parent = {
+  greet() {
+    console.log("Hello from parent");
+  }
+};
+
+const child = Object.create(parent); // child का prototype है parent
+
+child.greet(); // Hello from parent
+const parent = {
+  greet() {
+    console.log("Hello from parent");
+  }
+};
+
+const child = Object.create(parent); // child का prototype है parent
+
+child.greet(); // Hello from parent

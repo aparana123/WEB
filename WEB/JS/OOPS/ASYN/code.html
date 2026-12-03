@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Promise</title>
+</head>
+<body>
+
+<h2>👨‍💻 Promise Example</h2>
+
+<button onclick="kaamChalu()">Start</button>
+<p id="output">-- Result yahan aayega --</p>
+
+<script>
+  function kaamChalu() {
+    // Step 1: Ek promise banate hain
+    let meraPromise = new Promise(function(resolve, reject) {
+      let kaamHoGaya = true; // Change to false to test error
+
+      // Step 2: Kaam check karte hain
+      setTimeout(function() {
+        if (kaamHoGaya) {
+          resolve("✅ Kaam ho gaya 2 sec baad!");
+        } else {
+          reject("❌ Kaam fail ho gaya.");
+        }
+      }, 2000);
+    });
+
+    // Step 3: Result ya error dikhate hain
+    meraPromise
+            .then(function(result) {
+                console.log(result); // ya HTML me dikhana ho to...
+                document.getElementById("output").textContent = result;
+            })
+            .catch(function(error) {
+                console.log(error);
+                document.getElementById("output").textContent = error;
+            });
+
+  }
+</script>
+
+</body>
+</html>
